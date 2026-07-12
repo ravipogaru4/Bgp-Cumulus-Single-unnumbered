@@ -1,0 +1,152 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 Leaf-1 : \
+\
+umulus@leaf-1:~$ sudo cat /etc/frr/frr.conf\
+frr version 10.0.3\
+frr defaults datacenter\
+hostname leaf-1\
+log syslog informational\
+log timestamp precision 6\
+service integrated-vtysh-config\
+!\
+vrf mgmt\
+exit-vrf\
+!\
+vrf TENANT\
+ vni 40000\
+exit-vrf\
+!\
+router bgp 65101\
+ bgp router-id 11.11.11.11\
+ no bgp default ipv4-unicast\
+ neighbor swp1 interface remote-as external\
+ neighbor swp2 interface remote-as external\
+ !\
+ address-family ipv4 unicast\
+  network 11.11.11.11/32\
+  neighbor swp1 activate\
+  neighbor swp2 activate\
+ exit-address-family\
+ !\
+ address-family l2vpn evpn\
+  neighbor swp1 activate\
+  neighbor swp2 activate\
+  advertise-all-vni\
+  vni 10020\
+   route-target import 65000:10020\
+   route-target export 65000:10020\
+  exit-vni\
+  vni 10010\
+   route-target import 65000:10010\
+   route-target export 65000:10010\
+  exit-vni\
+ exit-address-family\
+exit\
+!\
+router bgp 65101 vrf TENANT\
+ bgp router-id 11.11.11.11\
+ !\
+ address-family ipv4 unicast\
+  redistribute connected\
+ exit-address-family\
+ !\
+ address-family l2vpn evpn\
+  advertise ipv4 unicast\
+  route-target import 65000:40000\
+  route-target export 65000:40000\
+ exit-address-family\
+exit\
+!\
+cumulus@leaf-1:~$ \
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+Kernal : Config\
+\
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+\
+Cumulus@leaf-1:~$ sudo cat /etc/network/interfaces\
+source /etc/network/interfaces.d/*.intf\
+\
+# Core System Parameters\
+auto lo\
+iface lo inet loopback\
+    address 11.11.11.11/32\
+\
+auto mgmt\
+iface mgmt\
+    address 127.0.0.1/8\
+    address 127.0.1.1/8\
+    address ::1/128\
+    vrf-table auto\
+\
+# Physical Hardware Uplinks\
+auto swp1\
+iface swp1\
+\
+auto swp2\
+iface swp2\
+\
+# Physical Server Downlink (Configured as a Native Access Port for VLAN 10)\
+auto swp3\
+iface swp3\
+    bridge-pvid 10\
+\
+# Layer 3 Tenant VRF Instance\
+auto TENANT\
+iface TENANT\
+    vrf-table auto\
+\
+# System Core Fabric VLAN-AWARE Bridge\
+auto br_default\
+iface br_default\
+    bridge-ports swp3 vni10 vni20 vni40000\
+    bridge-vlan-aware yes\
+    bridge-vids 10 20 4000\
+\
+# Distributed Anycast Gateways\
+auto br_default.10\
+iface br_default.10\
+    address 10.10.10.254/24\
+    vrf TENANT\
+    hwaddress 00:00:5e:00:01:01\
+\
+auto br_default.20\
+iface br_default.20\
+    address 10.20.20.254/24\
+    vrf TENANT\
+    hwaddress 00:00:5e:00:01:01\
+\
+auto br_default.4000\
+iface br_default.4000\
+    vrf TENANT\
+\
+# VXLAN VNI Logical Device Tunnel Mappings\
+auto vni10\
+iface vni10\
+    vxlan-id 10010\
+    vxlan-local-tunnelip 11.11.11.11\
+    bridge-access 10\
+\
+auto vni20\
+iface vni20\
+    vxlan-id 10020\
+    vxlan-local-tunnelip 11.11.11.11\
+    bridge-access 20\
+\
+auto vni40000\
+iface vni40000\
+    vxlan-id 40000\
+    vxlan-local-tunnelip 11.11.11.11\
+    bridge-access 4000\
+    bridge-access 4000\
+\
+cumulus@leaf-1:~$ \
+\
+}

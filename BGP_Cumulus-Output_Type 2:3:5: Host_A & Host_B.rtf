@@ -1,0 +1,407 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+leaf-1# show bgp summary \
+\
+IPv4 Unicast Summary:\
+BGP router identifier 11.11.11.11, local AS number 65101 VRF default vrf-id 0\
+BGP table version 4\
+RIB entries 8, using 1024 bytes of memory\
+Peers 2, using 44 KiB of memory\
+\
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\
+cumulus(swp1)   4      65000      8188      8266        4    0    0 01:46:55            2        4 FRRouting/10.0.3\
+spine-2(swp2)   4      65000      8190      8267        4    0    0 01:46:55            2        4 FRRouting/10.0.3\
+\
+Total number of neighbors 2\
+\
+L2VPN EVPN Summary:\
+BGP router identifier 11.11.11.11, local AS number 65101 VRF default vrf-id 0\
+BGP table version 0\
+RIB entries 11, using 1408 bytes of memory\
+Peers 2, using 44 KiB of memory\
+\
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\
+cumulus(swp1)   4      65000      8188      8266       12    0    0 01:46:55            6       14 FRRouting/10.0.3\
+spine-2(swp2)   4      65000      8190      8267       12    0    0 01:46:55            6       14 FRRouting/10.0.3\
+\
+Total number of neighbors 2\
+leaf-1# show ip bgp summary \
+\
+IPv4 Unicast Summary:\
+BGP router identifier 11.11.11.11, local AS number 65101 VRF default vrf-id 0\
+BGP table version 4\
+RIB entries 8, using 1024 bytes of memory\
+Peers 2, using 44 KiB of memory\
+\
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\
+cumulus(swp1)   4      65000      8189      8267        4    0    0 01:46:58            2        4 FRRouting/10.0.3\
+spine-2(swp2)   4      65000      8191      8268        4    0    0 01:46:58            2        4 FRRouting/10.0.3\
+\
+Total number of neighbors 2\
+leaf-1# show bgp l2vpn evpn summary \
+BGP router identifier 11.11.11.11, local AS number 65101 VRF default vrf-id 0\
+BGP table version 0\
+RIB entries 11, using 1408 bytes of memory\
+Peers 2, using 44 KiB of memory\
+\
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\
+cumulus(swp1)   4      65000      8194      8272       12    0    0 01:47:14            6       14 FRRouting/10.0.3\
+spine-2(swp2)   4      65000      8196      8273       12    0    0 01:47:14            6       14 FRRouting/10.0.3\
+\
+Total number of neighbors 2\
+\
+leaf-1# show bgp l2vpn evpn route type 2\
+\
+BGP table version is 12, local router ID is 11.11.11.11\
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal\
+Origin codes: i - IGP, e - EGP, ? - incomplete\
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]\
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]\
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]\
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]\
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]\
+\
+   Network          Next Hop            Metric LocPrf Weight Path\
+                    Extended Community\
+Route Distinguisher: 11.11.11.11:2\
+ *> [2]:[0]:[48]:[00:00:5e:00:01:01] RD 11.11.11.11:2\
+                    11.11.11.11 (leaf-1)\
+                                                       32768 i\
+                    ET:8 RT:65000:10010\
+ *> [2]:[0]:[48]:[48:b0:2d:00:09:c8] RD 11.11.11.11:2\
+                    11.11.11.11 (leaf-1)\
+                                                       32768 i\
+                    ET:8 RT:65000:10010\
+ *> [2]:[0]:[48]:[48:b0:2d:00:09:c8]:[32]:[10.10.10.1] RD 11.11.11.11:2\
+                    11.11.11.11 (leaf-1)\
+                                                       32768 i\
+                    ET:8 RT:65000:10010 RT:65000:40000 Rmac:48:b0:2d:00:04:ba\
+Route Distinguisher: 11.11.11.11:3\
+ *> [2]:[0]:[48]:[00:00:5e:00:01:01] RD 11.11.11.11:3\
+                    11.11.11.11 (leaf-1)\
+                                                       32768 i\
+                    ET:8 RT:65000:10020\
+Route Distinguisher: 22.22.22.22:2\
+ *> [2]:[0]:[48]:[48:b0:2d:00:0c:22] RD 22.22.22.22:2\
+                    22.22.22.22 (cumulus)\
+                                                           0 65000 65102 i\
+                    RT:65000:10020 ET:8\
+ *  [2]:[0]:[48]:[48:b0:2d:00:0c:22] RD 22.22.22.22:2\
+                    22.22.22.22 (spine-2)\
+                                                           0 65000 65102 i\
+                    RT:65000:10020 ET:8\
+ *> [2]:[0]:[48]:[48:b0:2d:00:0c:22]:[32]:[10.20.20.2] RD 22.22.22.22:2\
+                    22.22.22.22 (cumulus)\
+                                                           0 65000 65102 i\
+                    RT:65000:10020 RT:65000:40000 ET:8 Rmac:48:b0:2d:00:07:12\
+ *  [2]:[0]:[48]:[48:b0:2d:00:0c:22]:[32]:[10.20.20.2] RD 22.22.22.22:2\
+                    22.22.22.22 (spine-2)\
+                                                           0 65000 65102 i\
+                    RT:65000:10020 RT:65000:40000 ET:8 Rmac:48:b0:2d:00:07:12\
+\
+Displayed 6 prefixes (8 paths) (of requested type)\
+\
+leaf-1# show bgp l2vpn evpn route type 3\
+\
+BGP table version is 12, local router ID is 11.11.11.11\
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal\
+Origin codes: i - IGP, e - EGP, ? - incomplete\
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]\
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]\
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]\
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]\
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]\
+\
+   Network          Next Hop            Metric LocPrf Weight Path\
+                    Extended Community\
+Route Distinguisher: 11.11.11.11:2\
+ *> [3]:[0]:[32]:[11.11.11.11] RD 11.11.11.11:2\
+                    11.11.11.11 (leaf-1)\
+                                                       32768 i\
+                    ET:8 RT:65000:10010\
+Route Distinguisher: 11.11.11.11:3\
+ *> [3]:[0]:[32]:[11.11.11.11] RD 11.11.11.11:3\
+                    11.11.11.11 (leaf-1)\
+                                                       32768 i\
+                    ET:8 RT:65000:10020\
+Route Distinguisher: 22.22.22.22:2\
+ *> [3]:[0]:[32]:[22.22.22.22] RD 22.22.22.22:2\
+                    22.22.22.22 (cumulus)\
+                                                           0 65000 65102 i\
+                    RT:65000:10020 ET:8\
+ *  [3]:[0]:[32]:[22.22.22.22] RD 22.22.22.22:2\
+                    22.22.22.22 (spine-2)\
+                                                           0 65000 65102 i\
+                    RT:65000:10020 ET:8\
+Route Distinguisher: 22.22.22.22:3\
+ *> [3]:[0]:[32]:[22.22.22.22] RD 22.22.22.22:3\
+                    22.22.22.22 (cumulus)\
+                                                           0 65000 65102 i\
+                    RT:65000:10010 ET:8\
+ *  [3]:[0]:[32]:[22.22.22.22] RD 22.22.22.22:3\
+                    22.22.22.22 (spine-2)\
+                                                           0 65000 65102 i\
+                    RT:65000:10010 ET:8\
+\
+Displayed 4 prefixes (6 paths) (of requested type)\
+\
+leaf-1# show bgp l2vpn evpn route type 5\
+BGP table version is 10, local router ID is 11.11.11.11\
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal\
+Origin codes: i - IGP, e - EGP, ? - incomplete\
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]\
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]\
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]\
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]\
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]\
+\
+   Network          Next Hop            Metric LocPrf Weight Path\
+                    Extended Community\
+Route Distinguisher: 11.11.11.11:5\
+ *> [5]:[0]:[24]:[10.10.10.0] RD 11.11.11.11:5\
+                    11.11.11.11 (leaf-1)\
+                                             0         32768 ?\
+                    ET:8 RT:65000:40000 Rmac:48:b0:2d:00:04:ba\
+ *> [5]:[0]:[24]:[10.20.20.0] RD 11.11.11.11:5\
+                    11.11.11.11 (leaf-1)\
+                                             0         32768 ?\
+                    ET:8 RT:65000:40000 Rmac:48:b0:2d:00:04:ba\
+Route Distinguisher: 22.22.22.22:4\
+ *> [5]:[0]:[24]:[10.10.10.0] RD 22.22.22.22:4\
+                    22.22.22.22 (cumulus)\
+                                                           0 65000 65102 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:07:12\
+ *  [5]:[0]:[24]:[10.10.10.0] RD 22.22.22.22:4\
+                    22.22.22.22 (spine-2)\
+                                                           0 65000 65102 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:07:12\
+ *> [5]:[0]:[24]:[10.20.20.0] RD 22.22.22.22:4\
+                    22.22.22.22 (cumulus)\
+                                                           0 65000 65102 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:07:12\
+ *  [5]:[0]:[24]:[10.20.20.0] RD 22.22.22.22:4\
+                    22.22.22.22 (spine-2)\
+                                                           0 65000 65102 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:07:12\
+\
+Displayed 4 prefixes (6 paths) (of requested type)\
+leaf-1# \
+\
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+cumulus@leaf-2:~$ sudo vtysh\
+\
+Hello, this is FRRouting (version 10.0.3).\
+Copyright 1996-2005 Kunihiro Ishiguro, et al.\
+\
+leaf-2# show bgp su\
+\
+IPv4 Unicast Summary:\
+BGP router identifier 22.22.22.22, local AS number 65102 VRF default vrf-id 0\
+BGP table version 4\
+RIB entries 8, using 1024 bytes of memory\
+Peers 2, using 44 KiB of memory\
+\
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\
+cumulus(swp1)   4      65000      4476      4482        4    0    0 01:49:06            2        4 FRRouting/10.0.3\
+spine-2(swp2)   4      65000      4477      4483        4    0    0 01:49:06            2        4 FRRouting/10.0.3\
+\
+Total number of neighbors 2\
+\
+L2VPN EVPN Summary:\
+BGP router identifier 22.22.22.22, local AS number 65102 VRF default vrf-id 0\
+BGP table version 0\
+RIB entries 11, using 1408 bytes of memory\
+Peers 2, using 44 KiB of memory\
+\
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\
+cumulus(swp1)   4      65000      4476      4482        3    0    0 01:49:06            6       12 FRRouting/10.0.3\
+spine-2(swp2)   4      65000      4477      4483        3    0    0 01:49:06            6       12 FRRouting/10.0.3\
+\
+Total number of neighbors 2\
+leaf-2# show bgp l2vpn evpn summary \
+BGP router identifier 22.22.22.22, local AS number 65102 VRF default vrf-id 0\
+BGP table version 0\
+RIB entries 11, using 1408 bytes of memory\
+Peers 2, using 44 KiB of memory\
+\
+Neighbor        V         AS   MsgRcvd   MsgSent   TblVer  InQ OutQ  Up/Down State/PfxRcd   PfxSnt Desc\
+cumulus(swp1)   4      65000      4480      4486        3    0    0 01:49:20            6       12 FRRouting/10.0.3\
+spine-2(swp2)   4      65000      4481      4487        3    0    0 01:49:20            6       12 FRRouting/10.0.3\
+\
+Total number of neighbors 2\
+leaf-2# show bgp l2vpn evpn route type 2\
+BGP table version is 3, local router ID is 22.22.22.22\
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal\
+Origin codes: i - IGP, e - EGP, ? - incomplete\
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]\
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]\
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]\
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]\
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]\
+\
+   Network          Next Hop            Metric LocPrf Weight Path\
+                    Extended Community\
+Route Distinguisher: 11.11.11.11:2\
+ *> [2]:[0]:[48]:[48:b0:2d:00:09:c8] RD 11.11.11.11:2\
+                    11.11.11.11 (cumulus)\
+                                                           0 65000 65101 i\
+                    RT:65000:10010 ET:8\
+ *  [2]:[0]:[48]:[48:b0:2d:00:09:c8] RD 11.11.11.11:2\
+                    11.11.11.11 (spine-2)\
+                                                           0 65000 65101 i\
+                    RT:65000:10010 ET:8\
+ *> [2]:[0]:[48]:[48:b0:2d:00:09:c8]:[32]:[10.10.10.1] RD 11.11.11.11:2\
+                    11.11.11.11 (cumulus)\
+                                                           0 65000 65101 i\
+                    RT:65000:10010 RT:65000:40000 ET:8 Rmac:48:b0:2d:00:04:ba\
+ *  [2]:[0]:[48]:[48:b0:2d:00:09:c8]:[32]:[10.10.10.1] RD 11.11.11.11:2\
+                    11.11.11.11 (spine-2)\
+                                                           0 65000 65101 i\
+                    RT:65000:10010 RT:65000:40000 ET:8 Rmac:48:b0:2d:00:04:ba\
+Route Distinguisher: 22.22.22.22:2\
+ *> [2]:[0]:[48]:[48:b0:2d:00:0c:22] RD 22.22.22.22:2\
+                    22.22.22.22 (leaf-2)\
+                                                       32768 i\
+                    ET:8 RT:65000:10020\
+ *> [2]:[0]:[48]:[48:b0:2d:00:0c:22]:[32]:[10.20.20.2] RD 22.22.22.22:2\
+                    22.22.22.22 (leaf-2)\
+                                                       32768 i\
+                    ET:8 RT:65000:10020 RT:65000:40000 Rmac:48:b0:2d:00:07:12\
+\
+Displayed 4 prefixes (6 paths) (of requested type)\
+leaf-2# show bgp l2vpn evpn route type 3\
+BGP table version is 3, local router ID is 22.22.22.22\
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal\
+Origin codes: i - IGP, e - EGP, ? - incomplete\
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]\
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]\
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]\
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]\
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]\
+\
+   Network          Next Hop            Metric LocPrf Weight Path\
+                    Extended Community\
+Route Distinguisher: 11.11.11.11:2\
+ *> [3]:[0]:[32]:[11.11.11.11] RD 11.11.11.11:2\
+                    11.11.11.11 (cumulus)\
+                                                           0 65000 65101 i\
+                    RT:65000:10010 ET:8\
+ *  [3]:[0]:[32]:[11.11.11.11] RD 11.11.11.11:2\
+                    11.11.11.11 (spine-2)\
+                                                           0 65000 65101 i\
+                    RT:65000:10010 ET:8\
+Route Distinguisher: 11.11.11.11:3\
+ *> [3]:[0]:[32]:[11.11.11.11] RD 11.11.11.11:3\
+                    11.11.11.11 (cumulus)\
+                                                           0 65000 65101 i\
+                    RT:65000:10020 ET:8\
+ *  [3]:[0]:[32]:[11.11.11.11] RD 11.11.11.11:3\
+                    11.11.11.11 (spine-2)\
+                                                           0 65000 65101 i\
+                    RT:65000:10020 ET:8\
+Route Distinguisher: 22.22.22.22:2\
+ *> [3]:[0]:[32]:[22.22.22.22] RD 22.22.22.22:2\
+                    22.22.22.22 (leaf-2)\
+                                                       32768 i\
+                    ET:8 RT:65000:10020\
+Route Distinguisher: 22.22.22.22:3\
+ *> [3]:[0]:[32]:[22.22.22.22] RD 22.22.22.22:3\
+                    22.22.22.22 (leaf-2)\
+                                                       32768 i\
+                    ET:8 RT:65000:10010\
+\
+Displayed 4 prefixes (6 paths) (of requested type)\
+leaf-2# show bgp l2vpn evpn route type 5\
+BGP table version is 2, local router ID is 22.22.22.22\
+Status codes: s suppressed, d damped, h history, * valid, > best, i - internal\
+Origin codes: i - IGP, e - EGP, ? - incomplete\
+EVPN type-1 prefix: [1]:[EthTag]:[ESI]:[IPlen]:[VTEP-IP]:[Frag-id]\
+EVPN type-2 prefix: [2]:[EthTag]:[MAClen]:[MAC]:[IPlen]:[IP]\
+EVPN type-3 prefix: [3]:[EthTag]:[IPlen]:[OrigIP]\
+EVPN type-4 prefix: [4]:[ESI]:[IPlen]:[OrigIP]\
+EVPN type-5 prefix: [5]:[EthTag]:[IPlen]:[IP]\
+\
+   Network          Next Hop            Metric LocPrf Weight Path\
+                    Extended Community\
+Route Distinguisher: 11.11.11.11:5\
+ *> [5]:[0]:[24]:[10.10.10.0] RD 11.11.11.11:5\
+                    11.11.11.11 (cumulus)\
+                                                           0 65000 65101 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:04:ba\
+ *  [5]:[0]:[24]:[10.10.10.0] RD 11.11.11.11:5\
+                    11.11.11.11 (spine-2)\
+                                                           0 65000 65101 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:04:ba\
+ *> [5]:[0]:[24]:[10.20.20.0] RD 11.11.11.11:5\
+                    11.11.11.11 (cumulus)\
+                                                           0 65000 65101 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:04:ba\
+ *  [5]:[0]:[24]:[10.20.20.0] RD 11.11.11.11:5\
+                    11.11.11.11 (spine-2)\
+                                                           0 65000 65101 ?\
+                    RT:65000:40000 ET:8 Rmac:48:b0:2d:00:04:ba\
+Route Distinguisher: 22.22.22.22:4\
+ *> [5]:[0]:[24]:[10.10.10.0] RD 22.22.22.22:4\
+                    22.22.22.22 (leaf-2)\
+                                             0         32768 ?\
+                    ET:8 RT:65000:40000 Rmac:48:b0:2d:00:07:12\
+ *> [5]:[0]:[24]:[10.20.20.0] RD 22.22.22.22:4\
+                    22.22.22.22 (leaf-2)\
+                                             0         32768 ?\
+                    ET:8 RT:65000:40000 Rmac:48:b0:2d:00:07:12\
+\
+Displayed 4 prefixes (6 paths) (of requested type)\
+leaf-2# \
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+Host A : PIng Host B IP :\
+\
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+\
+eth2             DOWN           \
+ubuntu@ubuntu-server-1:~$ ping 10.20.20.2\
+PING 10.20.20.2 (10.20.20.2) 56(84) bytes of data.\
+64 bytes from 10.20.20.2: icmp_seq=1 ttl=62 time=1.71 ms\
+64 bytes from 10.20.20.2: icmp_seq=2 ttl=62 time=1.84 ms\
+64 bytes from 10.20.20.2: icmp_seq=3 ttl=62 time=1.77 ms\
+64 bytes from 10.20.20.2: icmp_seq=4 ttl=62 time=1.61 ms\
+^C\
+--- 10.20.20.2 ping statistics ---\
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms\
+rtt min/avg/max/mdev = 1.611/1.733/1.839/0.083 ms\
+ubuntu@ubuntu-server-1:~$ \
+\
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 Host B: PIng Host A IP\
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\
+\
+ubuntu@ubuntu-server-2:~$ \
+ubuntu@ubuntu-server-2:~$ ip -br add\
+lo               UNKNOWN        127.0.0.1/8 ::1/128 \
+eth0             UP             10.20.20.2/24 \
+eth1             DOWN           \
+eth2             DOWN           \
+ubuntu@ubuntu-server-2:~$ ping 10.10.10.1 -c 4\
+PING 10.10.10.1 (10.10.10.1) 56(84) bytes of data.\
+64 bytes from 10.10.10.1: icmp_seq=1 ttl=62 time=1.85 ms\
+64 bytes from 10.10.10.1: icmp_seq=2 ttl=62 time=1.95 ms\
+64 bytes from 10.10.10.1: icmp_seq=3 ttl=62 time=1.51 ms\
+64 bytes from 10.10.10.1: icmp_seq=4 ttl=62 time=1.63 ms\
+\
+--- 10.10.10.1 ping statistics ---\
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms\
+rtt min/avg/max/mdev = 1.507/1.731/1.946/0.173 ms\
+ubuntu@ubuntu-server-2:~$ ^C\
+ubuntu@ubuntu-server-2:~$ \
+\
+\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97\'97}
